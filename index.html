@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="description" content="Una historia sobre la antelación, las cancelaciones y el tiempo para reaccionar en dos hoteles de Portugal.">
+    <title>Reservar antes, ¿cancelar más?</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <a class="skip-link" href="#s1">Ir a la historia</a>
+    <header><a href="#inicio">RESERVAS / TIEMPO</a>
+        <nav aria-label="Escenas"><a href="#s1">01 - Reservas</a><a href="#s2">02 - Antelación</a><a href="#s3">03 - Hoteles</a><a href="#s4">04 - Margen</a></nav>
+    </header>
+    <main>
+        <!-- Portada -->
+        <section class="hero" id="inicio"><small>DOS HOTELES EN PORTUGAL - JULIO 2015-AGOSTO 2017</small>
+            <h1>Reservar antes,<br><em>¿cancelar más?</em></h1>
+            <p class="entrada">Muchas reservas se realizan con meses de antelación, pero no todas terminan en una estancia.</p>
+            <p>Un recorrido por <span data-total></span> reservas de un hotel urbano de Lisboa y un resort del Algarve. ¿Cuántas se cancelan y cuánto tiempo queda hasta la llegada?</p><a class="boton" href="#s1">Descubrir la historia ↓</a></section>
+        <!-- 1. De la reserva a la estancia -->
+        <section class="scene" id="s1">
+            <div class="relato"><small>01 / LAS RESERVAS</small>
+                <h2>Una reserva no es una estancia</h2>
+                <p>Imagina 100 reservas de City Hotel registradas con más de 180 días de antelación. ¿Cuántas llegaron a convertirse en una estancia?</p>
+                <p class="destacado" id="waffle-relato"></p>
+                <p class="nota">Cada cuadrado representa aproximadamente un 1 % del total. El redondeo oculta los no presentados. Sus cifras aparecen debajo del gráfico.</p><a href="#s2">¿Y si se reserva más tarde? ↓</a></div>
+            <div class="visual">
+                <div class="cabecera">CITY HOTEL - MÁS DE 180 DÍAS</div>
+                <div id="waffle" aria-hidden="true"></div>
+                <p class="leyenda"><i class="cancel"></i> Cancelada <i class="complete"></i> Estancia completada</p>
+                <div id="exactos"></div>
+                <button id="replay" type="button">Volver a ver la transformación ↻</button>
+                <p id="replay-status" class="sr-only" role="status"></p>
+            </div>
+        </section>
+        <!-- 2. La antelación de la reserva -->
+        <section class="scene" id="s2">
+            <div class="relato"><small>02 / LA ANTELACIÓN</small>
+                <h2>¿Qué ocurre cuando reservamos con más antelación?</h2>
+                <p>En City Hotel, la proporción de cancelaciones aumenta entre los cinco grupos de antelación.</p>
+                <p class="destacado">Del <strong id="corta"></strong> en las reservas de última semana al <strong id="larga"></strong> en las de más de 180 días.</p>
+                <p id="diferencia" class="anotacion"></p>
+                <p>Son grupos de reservas diferentes. Esta asociación no demuestra que reservar antes provoque la cancelación.</p><a href="#s3">¿Se repite en el otro hotel? ↓</a></div>
+            <div class="visual">
+                <div class="cabecera">CITY HOTEL - CANCELADAS / TODAS LAS RESERVAS</div>
+                <div class="chart-axis simple-axis" aria-hidden="true"><span>0 %</span><span>50 %</span><span>100 %</span></div>
+                <div id="bars"></div>
+                <p class="nota">Los intervalos tienen distinta amplitud.</p>
+                <details>
+                    <summary>Ver recuentos exactos</summary>
+                    <div id="counts"></div>
+                </details>
+            </div>
+        </section>
+        <!-- 3. Comparación entre hoteles -->
+        <section class="scene" id="s3">
+            <div class="relato"><small>03 / LOS DOS HOTELES</small>
+                <h2>¿Se comportan igual los dos hoteles?</h2>
+                <p>En Resort Hotel también aumenta la proporción: del <strong id="rcorta"></strong> al <strong id="rlarga"></strong> entre los grupos extremos.</p>
+                <p class="destacado">La tendencia es similar en ambos hoteles, aunque la proporción de cancelaciones es mayor en el hotel urbano.</p>
+                <p>Esto ocurre en los cinco intervalos del conjunto analizado. No significa que se repita en todas las épocas o tipos de reserva.</p>
+                <details>
+                    <summary>Una excepción: julio–septiembre de 2016</summary>
+                    <div id="excepcion-periodo"></div>
+                    <p>La comparación utiliza los mismos filtros y la misma definición de cancelación explícita que el resto de la web. Las diferencias agregadas no se mantienen necesariamente en cada periodo o segmento.</p>
+                </details><a href="#s4">¿Cuánto tiempo quedaba cuando se cancelaron? ↓</a></div>
+            <div class="visual">
+                <div class="cabecera">CANCELACIONES EN AMBOS HOTELES</div>
+                <p class="leyenda"><i class="city"></i> City Hotel <i class="resort"></i> Resort Hotel</p>
+                <div id="compare"></div>
+                <p class="nota">Misma escala, 0–100 %. Todos los porcentajes utilizan el total de reservas de cada grupo.</p>
+            </div>
+        </section>
+        <!-- 4. El tiempo para reaccionar -->
+        <section class="scene scene-final tint" id="s4">
+            <div class="final-intro">
+                <div><small>04 / EL TIEMPO PARA REACCIONAR</small>
+                    <h2>¿Cuándo se producen las cancelaciones?</h2></div>
+                <div>
+                    <p class="entrada">Al mirar solo las cancelaciones de última semana, la comparación cambia.</p>
+                    <p>Los grupos de mayor antelación presentan más cancelaciones totales, pero una menor proporción de cancelaciones entre el día de llegada y los siete días anteriores.</p>
+                    <p class="aviso">En los dos gráficos siguientes, ambos porcentajes se calculan sobre <strong>todas las reservas de cada grupo</strong>. Las de última semana están incluidas en las cancelaciones totales.</p>
+                </div>
+            </div>
+            <div class="contraste-grid" id="contrastes"></div>
+            <p class="nota">Los puntos representan intervalos ordenados, de distinta amplitud; las líneas ayudan a seguir cada serie, no indican una variación por día. Toca un punto, pasa el ratón o usa Tab y las flechas para consultar las cifras.</p>
+            <p class="limite-temporal">Las reservas hechas durante la última semana solo pueden cancelarse dentro de esa misma ventana. También pueden cambiar los clientes y las condiciones de reserva entre grupos. Estos datos no demuestran que reservar antes evite una cancelación
+                tardía.</p>
+            <div class="margen-seccion">
+                <div><small>ENTRE LAS QUE SE CANCELARON</small>
+                    <h3>¿Cuánto tiempo quedaba hasta la llegada?</h3>
+                    <p>Selecciona con cuánta antelación se registró la reserva para ver cómo se distribuye el margen.</p>
+                    <label for="grupo">Antelación registrada</label>
+                    <select id="grupo">
+                        <option value="1">0–7 días</option>
+                        <option value="2">8–30 días</option>
+                        <option value="3">31–90 días</option>
+                        <option value="4">91–180 días</option>
+                        <option value="5" selected>Más de 180 días</option>
+                    </select>
+                    <p class="aviso">Aquí cambia el denominador: miramos <strong>solo las reservas canceladas</strong> de cada grupo.</p>
+                    <p class="nota" id="limite-grupo"></p>
+                </div>
+                <div id="margenes" aria-live="polite"></div>
+            </div>
+            <a href="#cierre">¿Qué nos llevamos de esta historia? ↓</a></section>
+        <!-- Conclusión -->
+        <section class="cierre" id="cierre"><small>LA RESPUESTA</small>
+            <h2>Conocer cuándo se cancela ayuda a interpretar la reserva</h2>
+            <p class="entrada">En estos dos hoteles, las reservas más anticipadas se cancelan más. Sin embargo, una proporción menor de ellas se cancela en la última semana.</p>
+            <div class="box">
+                <h3>Para quienes gestionan las reservas</h3>
+                <p>Conviene seguir dos medidas juntas: <strong>qué proporción se cancela y cuánto tiempo queda hasta la llegada</strong>. Así se distingue una cancelación con meses de margen de otra que llega el mismo día.</p>
+            </div>
+            <p>Ese tiempo ofrece la posibilidad de intentar vender de nuevo la habitación. <strong>No sabemos si las habitaciones se vendieron de nuevo ni cuánto dinero se recuperó.</strong></p><a href="#inicio">Volver al principio ↑</a></section>
+        <!-- Datos y metodología -->
+        <section class="metodo metodo-editorial" aria-labelledby="metodo-titulo">
+            <div class="metodo-intro"><small>DETRÁS DE LA HISTORIA</small>
+                <h2 id="metodo-titulo">De dónde salen estas conclusiones</h2>
+                <p>Datos utilizados y decisiones tomadas durante el análisis.</p>
+            </div>
+            <dl class="datos-principales">
+                <div><dt>Reservas tras los filtros</dt>
+                    <dd data-total></dd>
+                </div>
+                <div><dt>Hoteles en Portugal</dt>
+                    <dd>2</dd>
+                </div>
+                <div><dt>Periodo de llegada</dt>
+                    <dd class="periodo">Julio 2015 — Agosto 2017</dd>
+                </div>
+            </dl>
+            <div class="metodo-tarjetas">
+                <article><span class="metodo-num">01 / QUÉ CONTAMOS</span>
+                    <h3>Reservas, no personas</h3>
+                    <p>Cada fila corresponde a una reserva. Usamos las <span data-total></span> filas que quedan después de los filtros aplicados en R.</p>
+                    <p>Mantenemos este conjunto para dar continuidad a la exploración. Los datos originales se conservan para comprobar cuánto cambia el resultado.</p>
+                </article>
+                <article><span class="metodo-num">02 / CÓMO LO MEDIMOS</span>
+                    <h3>Dos preguntas distintas</h3>
+                    <p><strong>¿Cuántas se cancelan?</strong>
+                        <br>Dividimos las canceladas (totales o de última semana) entre todas las reservas del grupo.</p>
+                    <p><strong>¿Cuánto margen dejan?</strong>
+                        <br>Sólo entre las canceladas, contamos los días entre la cancelación registrada y la llegada prevista.</p>
+                </article>
+                <article><span class="metodo-num">03 / HASTA DÓNDE LLEGAMOS</span>
+                    <h3>¿Se recuperaron las reservas canceladas?</h3>
+                    <p>Sabemos cuánto tiempo quedaba, pero no si la habitación se vendió de nuevo.</p>
+                    <p>Describimos lo ocurrido en dos hoteles. No demostramos las causas ni predecimos lo que sucederá en una nueva reserva.</p>
+                </article>
+            </div>
+            <div class="metodo-acordeones">
+                <details>
+                    <summary>Qué filtros aplicamos y por qué</summary>
+                    <p>De las <span data-original></span> filas originales se excluyen <span id="excluídas"></span>, aplicando los filtros en este orden:</p>
+                    <ol id="filtros-aplicados"></ol>
+                    <p></p>
+                    <p>Los cuatro valores ausentes de niños se sustituyen por cero, como en la exploración. Es una suposición documentada. No eliminamos filas idénticas automáticamente: sin un identificador no sabemos si representan reservas distintas.</p>
+                    <p>Estos criterios delimitan el conjunto estudiado. <strong>No prueban que todas las filas excluídas fueran erróneas ni que las conservadas estén libres de errores.</strong></p>
+                </details>
+                <details>
+                    <summary>Qué significa cada resultado</summary>
+                    <dl class="estados" id="estados"></dl>
+                    <p>La variable <code>is_canceled</code> incluye tanto cancelaciones como no presentados. Para estudiar fechas de cancelación utilizamos únicamente el estado <code>Canceled</code>.</p>
+                </details>
+                <details>
+                    <summary>Cómo se calculan y comprueban las fechas</summary>
+                    <p><strong>Antelación:</strong> días desde que la reserva entra en el sistema del hotel hasta la llegada registrada (<code>lead_time</code>). No necesariamente coincide con el primer contacto del cliente.</p>
+                    <p><strong>Margen:</strong> fecha prevista de llegada menos fecha del último estado (<code>reservation_status_date</code>), solo si ese estado es <code>Canceled</code>.</p>
+                    <p id="validacion-fechas"></p>
+                    <p>El artículo original describe una extracción que consulta el historial de cambios. Las características de una reserva pueden haberse modificado: no son necesariamente las mismas que tenía al principio. Es una lectura retrospectiva,
+                        no un modelo predictivo disponible al reservar.</p>
+                </details>
+                <details>
+                    <summary>¿Cambian las conclusiones si usamos los datos originales?</summary>
+                    <p>Comparamos las <span data-original></span> reservas originales con las <span data-total></span> filtradas, usando las mismas definiciones.</p>
+                    <p>La diferencia máxima en las diez tasas de cancelación es de <strong id="sensibilidad"></strong> puntos porcentuales. Para las tasas de cancelación de última semana es de <strong id="sensibilidad-tardia"></strong> puntos. Se mantiene
+                        el contraste central en ambos hoteles.</p>
+                    <div id="sensibilidad-margen"></div>
+                    <p>La comprobación respalda la estabilidad de estas medidas frente a estos filtros concretos. No valida una explicación causal.</p><a href="data/comparacion_limpieza.csv" download>Descargar la comparación completa (CSV)</a></details>
+                <details>
+                    <summary>Por qué usamos estos intervalos y qué ocurre con otros</summary>
+                    <p>Los cortes de 7, 30, 90 y 180 días ayudan a distinguir una semana y plazos próximos a uno, tres y seis meses. Son categorías descriptivas fácilmente interpretables, de distinta amplitud; no son umbrales de riesgo demostrados.</p>
+                    <div
+                    id="otros-intervalos"></div>
+				<p>También se han comparado tasas por año, trimestre y segmento, conservando el tamaño de cada grupo. En la revisión se señalan los grupos con menos de 100 reservas como cautela descriptiva, no como una prueba estadística ni una garantía para
+					los grupos mayores.</p>
+				</details>
+				<details>
+					<summary>¿Qué cambia si quitamos las reservas canceladas antes de la última semana?</summary>
+					<p>Como comprobación adicional, dividimos las cancelaciones de última semana entre el total menos las canceladas con más de siete días de margen. Este cálculo responde a una pregunta distinta a la tasa sobre todas las reservas.</p>
+					<div id="tasa-condicional"></div>
+					<p>Se mantienen las estancias completadas y los no presentados en ese denominador. No equivale a seguir una cohorte cerrada al inicio de la semana: las reservas realizadas dentro de ella se incorporan después y tienen menos días de exposición.
+						Es una comparación retrospectiva, no una probabilidad individual de cancelar.</p>
+				</details>
+				<details>
+					<summary>Qué conviene tener en cuenta al comparar</summary>
+					<ul>
+						<li>Los intervalos de antelación tienen distinta amplitud.</li>
+						<li>Una reserva de última semana no puede dejar meses de margen.</li>
+						<li>2015 y 2017 son años incompletos.</li>
+						<li>El patrón agregado no se cumple en todos los trimestres o segmentos.</li>
+						<li>No podemos atribuir las diferencias solo a la antelación ni generalizarlas a todos los hoteles.</li>
+					</ul>
+				</details>
+			
+			
+				<details id="uso-ia">
+				<summary>Uso de inteligencia artificial</summary>
+
+				<p>
+					He utilizado ChatGPT como apoyo durante el análisis en R y Codex para la maquetación inicial de la web y como asistente durante su programación. 
+					A continuación, documento tres interacciones significativas y las decisiones tomadas durante el proceso.
+				</p>
+
+				<div class="ia-table-wrap">
+					<table class="ia-table" role="table">
+						<caption class="sr-only">
+							Aportaciones de la IA y decisiones tomadas durante la PEC
+						</caption>
+
+						<thead role="rowgroup">
+							<tr role="row">
+								<th id="ia-col-0" scope="col">
+									Fase de trabajo
+								</th>
+								<th id="ia-col-1" scope="col">
+									Herramienta y consulta realizada
+								</th>
+								<th id="ia-col-2" scope="col">
+									Aportación de la IA
+								</th>
+								<th id="ia-col-3" scope="col">
+									Verificación y decisión final
+								</th>
+							</tr>
+						</thead>
+
+						<tbody role="rowgroup">
+							<tr role="row">
+								<th id="ia-row-0" scope="row">
+									Exploración de datos
+								</th>
+
+								<td role="cell" headers="ia-row-0 ia-col-1">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Herramienta y consulta realizada
+									</span>
+									ChatGPT. Consulta sobre un error al representar los valores ordenados de la tarifa diaria en R.
+								</td>
+
+								<td role="cell" headers="ia-row-0 ia-col-2">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Aportación de la IA
+									</span>
+									Ayudó a identificar el origen de las filas con valores ausentes y su relación con el filtrado.
+								</td>
+
+								<td role="cell" headers="ia-row-0 ia-col-3">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Verificación y decisión final
+									</span>
+									Comprobé las filas afectadas en R y corregí el tratamiento de los valores ausentes para continuar el análisis.
+								</td>
+							</tr>
+
+							<tr role="row">
+								<th id="ia-row-1" scope="row">
+									Generación o validación de insights
+								</th>
+
+								<td role="cell" headers="ia-row-1 ia-col-1">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Herramienta y consulta realizada
+									</span>
+									ChatGPT y Codex. Consultas para contrastar posibles historias y valorar la conveniencia de utilizar los datos originales o los filtrados.
+								</td>
+
+								<td role="cell" headers="ia-row-1 ia-col-2">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Aportación de la IA
+									</span>
+									
+									Inicialmente, la IA recomendó utilizar los datos originales.
+									Después ayudó a comparar los indicadores obtenidos con ambos conjuntos de datos.
+
+								</td>
+
+								<td role="cell" headers="ia-row-1 ia-col-3">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Verificación y decisión final
+									</span>
+									
+									Cuestioné la recomendación inicial y decidí mantener las <span data-total></span> reservas filtradas, tras contrastar los resultados en R y comprobar que las diferencias eran reducidas.
+
+								</td>
+							</tr>
+
+						  
+							<tr role="row">
+								<th id="ia-row-2" scope="row">
+									Construcción narrativa
+								</th>
+
+								<td role="cell" headers="ia-row-2 ia-col-1">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Herramienta y consulta realizada
+									</span>
+									Codex. Apoyo en la maquetación inicial de la web y asistencia durante la programación de gráficos, estilos e interacciones.
+								</td>
+
+								<td role="cell" headers="ia-row-2 ia-col-2">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Aportación de la IA
+									</span>
+									Generó la estructura y maquetación inicial de la página y proporcionó código y soluciones técnicas durante el desarrollo.
+								</td>
+
+								<td role="cell" headers="ia-row-2 ia-col-3">
+									<span class="ia-mobile-label" aria-hidden="true">
+										Verificación y decisión final
+									</span>
+									Desarrollé y personalicé la web con apoyo de Codex, definiendo los gráficos, estilos e interacciones que quería incorporar. Elaboré los textos y realicé modificaciones manuales directamente en el código, además de revisar las propuestas de Codex y solicitar ajustes cuando fue necesario. También modifiqué animaciones, eliminé elementos innecesarios y corregí la presentación de los porcentajes.
+								</td>
+							</tr>
+
+								</td>
+							</tr>
+						</tbody>
+					</table>
+				</div>
+
+				
+				<p>
+					La IA ha servido como apoyo para resolver dudas, contrastar alternativas y facilitar la implementación técnica de la web. Durante el desarrollo he revisado y cuestionado sus propuestas, descartado opciones, realizado modificaciones manuales en el código y solicitado ajustes adicionales cuando ha sido necesario.
+					También he elaborado los textos y participado en las decisiones analíticas, narrativas y visuales.
+
+					La selección de la historia partió de distintas preguntas que planteé durante la exploración, entre ellas las diferencias en las cancelaciones
+					entre hoteles y países. También valoré alternativas sugeridas por la IA, que contrasté mediante análisis en R antes de decidir qué historia desarrollar.
+				</p>
+
+			</details>
+					</div>
+
+
+
+<!-- Referencias -->
+<div class="fuentes">
+    <h3>Las referencias</h3>
+    <div class="fuentes-grid"><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6297060/" target="_blank" rel="noopener"><span>FUENTE DE LOS DATOS ↗</span><strong>Hotel booking demand datasets</strong><p>António, de Almeida y Nunes - 2019</p><p>Origen de las reservas y definición de las variables, incluida la fecha registrada de cancelación.</p></a>
+        <a
+        href="https://doi.org/10.1007/978-3-031-76809-5_12" target="_blank" rel="noopener"><span>REFERENCIA DE DISEÑO ↗</span><strong>Design of Dashboards for CRM Associated with Health and Wellbeing Tourism</strong>
+            <p>Ramos, Ashqar y Contreiras</p>
+            <p>Guía para definir público, hallazgos, contexto, narrativa y revisión.</p>
+            </a>
+    </div>
+</div>
+
+<div class="metodo-pie">
+    <p></p><a class="descarga" href="data/datos_resumen.csv" download>Descargar cifras de los gráficos <span>CSV ↓</span></a></div>
+</section>
+</main>
+<footer>PEC3 - M2.859 - Visualización de datos <span>Diciembre de 2026</span></footer>
+<noscript>Activa JavaScript para consultar los gráficos. También puedes descargar <a href="data/datos_resumen.csv">las cifras en CSV</a>.</noscript>
+<script src="data/datos.js"></script>
+<script src="js/charts.js"></script>
+
+
+
+</body>
+
+</html>
