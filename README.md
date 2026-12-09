@@ -4,6 +4,10 @@ PEC3 - M2.859 Visualización de datos - UOC
 
 Una historia visual e interactiva sobre la relación entre la antelación de una reserva y su cancelación en dos hoteles de Portugal.
 
+## Ver la web
+
+[Reservar antes, ¿cancelar más? — Abrir la visualización](https://mgamazam.github.io/pec3-visualizacion/)
+
 ## La historia
 
 Una reserva realizada con meses de antelación puede parecer una buena noticia para un hotel, pero no garantiza que el cliente llegue a alojarse.
